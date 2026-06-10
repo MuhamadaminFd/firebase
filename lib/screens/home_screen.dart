@@ -20,6 +20,25 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
+  void _onNavItemTapped(int index) {
+    setState(() {
+      _selectedIndex = index;
+    });
+
+    switch (index) {
+      case 0:
+        break;
+      case 1:
+        context.push('/weather');
+        break;
+      case 2:
+        context.push('/notifications');
+        break;
+      case 3:
+        break;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -105,7 +124,7 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               const SizedBox(height: 24),
               const Text(
-                'Find Your Job',
+                'Quick Links',
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
@@ -119,10 +138,30 @@ class _HomeScreenState extends State<HomeScreen> {
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
                 children: [
-                  _jobCard('UI/UX\nDesign', '12.5k', Colors.lightBlue),
-                  _jobCard('Figma\nDesign', '18.1k', Colors.orange),
-                  _jobCard('Flutter\nDev', '16.3k', Colors.purple),
-                  _jobCard('Web\nDev', '22.0k', Colors.pink),
+                  _quickLinkCard(
+                    'Weather',
+                    Icons.cloud_queue,
+                    Colors.lightBlue,
+                    () => context.push('/weather'),
+                  ),
+                  _quickLinkCard(
+                    'Notifications',
+                    Icons.notifications,
+                    Colors.orange,
+                    () => context.push('/notifications'),
+                  ),
+                  _quickLinkCard(
+                    'Jobs',
+                    Icons.work,
+                    Colors.purple,
+                    () {},
+                  ),
+                  _quickLinkCard(
+                    'Profile',
+                    Icons.person,
+                    Colors.pink,
+                    () {},
+                  ),
                 ],
               ),
               const SizedBox(height: 24),
@@ -146,23 +185,19 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _selectedIndex,
-        onTap: (index) {
-          setState(() {
-            _selectedIndex = index;
-          });
-        },
+        onTap: _onNavItemTapped,
         items: const [
           BottomNavigationBarItem(
             icon: Icon(Icons.home),
             label: 'Home',
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.search),
-            label: 'Search',
+            icon: Icon(Icons.cloud_queue),
+            label: 'Weather',
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.favorite),
-            label: 'Saved',
+            icon: Icon(Icons.notifications),
+            label: 'Alerts',
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.person),
@@ -173,34 +208,38 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _jobCard(String title, String count, Color color) {
-    return Container(
-      decoration: BoxDecoration(
-        color: color.withOpacity(0.2),
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(Icons.work, color: color, size: 40),
-          const SizedBox(height: 8),
-          Text(
-            title,
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
-            ),
+  Widget _quickLinkCard(
+    String title,
+    IconData icon,
+    Color color,
+    VoidCallback onTap,
+  ) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        decoration: BoxDecoration(
+          color: color.withOpacity(0.2),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(
+            color: color.withOpacity(0.3),
+            width: 1,
           ),
-          const SizedBox(height: 4),
-          Text(
-            count,
-            style: TextStyle(
-              fontSize: 12,
-              color: Colors.grey,
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(icon, color: color, size: 40),
+            const SizedBox(height: 8),
+            Text(
+              title,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

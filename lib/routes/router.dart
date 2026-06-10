@@ -6,6 +6,8 @@ import '../screens/login_screen.dart';
 import '../screens/signup_screen.dart';
 import '../screens/success_screen.dart';
 import '../screens/home_screen.dart';
+import '../screens/weather_screen.dart';
+import '../screens/notifications_screen.dart';
 
 final GoRouter router = GoRouter(
   redirect: (context, state) {
@@ -48,6 +50,16 @@ final GoRouter router = GoRouter(
       path: '/home',
       name: 'home',
       builder: (context, state) => const HomeScreen(),
+    ),
+    GoRoute(
+      path: '/weather',
+      name: 'weather',
+      builder: (context, state) => const WeatherScreen(),
+    ),
+    GoRoute(
+      path: '/notifications',
+      name: 'notifications',
+      builder: (context, state) => const NotificationsScreen(),
     ),
   ],
 );
